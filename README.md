@@ -1,39 +1,38 @@
-# GaAs dicing and startup chipping
+# Blade treatment and startup chipping in GaAs wafer dicing
 
-Backside chipping with a conventional electroformed blade averaged **13.0 µm over the first six plotted positions** and **8.8 µm over the last six**. The corresponding averages with a surface-treated blade were **6.5 and 6.8 µm**. The treated blade's advantage was therefore largest at startup. The dataset describes one published sequence per blade. The number of independent blades, wafers and dies underlying each marker is unknown.
+A surface-treated blade produced smaller backside chips than a conventional electroformed blade during dicing of a 100 µm GaAs wafer. The difference was largest at startup. Over the first six plotted positions, mean chipping was 13.0 µm for the conventional blade and 6.5 µm for the treated blade. Over the final six, the gap narrowed to 2.0 µm.
 
-![Mean backside chipping across the first and last six plotted positions for each blade](results/startup-comparison.svg)
+[White paper (PDF)](GaAs-Dicing-White-Paper.pdf) · [Editable manuscript (Word)](GaAs-Dicing-White-Paper.docx) · [Executed analysis notebook](reproduce.ipynb)
 
-## Experimental design
+## Backside chipping during the cutting sequence
 
-DISCO compared a conventional electroformed blade with a specially treated blade on 150 mm GaAs, 100 µm thick. Both figures specify a 0.3 × 0.3 mm cut size and 10 mm/s feed. Figure 1 compares surface chipping between blade types. Figure 2 records backside chipping along the cutting sequence. The publication gives neither elapsed time nor cutting distance for individual observations. This project indexes the 30 plotted positions in order. [Original report, page 2](https://www.disco.co.jp/eg/solution/technical_review/doc/TR25-02_GaAs%20Wafer%20Dicing%20Technologies_20260123.pdf#page=2)
+![Backside chipping at 30 positions for each blade](results/backside-sequence.svg)
 
-## First analysis
+Shading indicates the first and last six positions. At position 21 the conventional reading is inferred where the traces coincide. It falls outside both comparison windows.
 
-| Backside chipping | Conventional blade | Surface-treated blade |
-|---|---:|---:|
-| First marker | 19 µm | 8 µm |
-| First six positions, mean | 13.0 µm | 6.5 µm |
-| Last six positions, mean | 8.8 µm | 6.8 µm |
-| First mean minus last mean | +4.2 µm | −0.3 µm |
+| Mean backside chipping | Conventional blade | Surface-treated blade | Reduction with treatment |
+|---|---:|---:|---:|
+| Positions 1–6 | 13.0 µm | 6.5 µm | 50% |
+| Positions 25–30 | 8.8 µm | 6.8 µm | 23% |
 
-Over the first six positions, the treated blade reduced the mean by 50% relative to the conventional blade. Over the last six, the difference was about 23%. Shortening the window to three positions or lengthening it to nine preserved the conventional blade's early excess (+7.3 and +2.8 µm). The corresponding differences for the treated blade were +0.7 and 0.0 µm. These are descriptive comparisons within the published sequences.
+The conventional trace returned to 12 µm at position 26. All subsequent points stayed within ±2 µm of its late median only from position 27. A ±4 µm band moved that point to position 4. The source gives an ordered sequence without elapsed time or cumulative cut length. The data support a comparison of the blades during startup. Setting a production pre-cut duration would require physical coordinates and independent runs. [Window comparisons](results/window-comparison.csv) · [Band sensitivity](results/late-band-sensitivity.csv) · [Mean chipping by window](results/startup-comparison.svg)
 
-**Surface result.** The Figure 1 red summary markers read approximately 12.3 and 8.4 µm. Their difference is about 32%, consistent with the authors’ reported average reduction. Overlapping blue points prevent reconstruction of the sample count and full surface distribution.
+## Source and measurements
 
-**Stabilization.** The conventional trace falls quickly, then reaches 12 µm again at position 26. With a band of ±2 µm around its late median of 8.5 µm, all subsequent markers stay inside only from position 27. Widening the band to ±4 µm moves this to position 4. This criterion describes how the plotted series ends. It cannot establish a pre-cut time, production acceptance limit or defect rate.
+DISCO compared both blades on 150 mm diameter, 100 µm thick GaAs with a 0.3 × 0.3 mm nominal cut size at 10 mm/s. Figure 1 gives surface chipping. Its red markers read approximately 12.3 and 8.4 µm, consistent with the published average reduction of about 32%. Figure 2 gives backside chipping at 30 plotted positions per blade. The number of independent blades, wafers and dies represented by those markers is unknown. [Source PDF, page 2](https://www.disco.co.jp/eg/solution/technical_review/doc/TR25-02_GaAs%20Wafer%20Dicing%20Technologies_20260123.pdf#page=2) · [Data dictionary and calibration](data/README.md) · [Surface readings](data/surface-markers.csv) · [Backside readings](data/backside-trend.csv)
 
-## Project workflow
+## Reproduction
 
-1. **Verify the source and define the comparison.** Completed. Both figures, their axes, process conditions, and the distinction between surface and backside measurements were checked against the publisher’s PDF.
-2. **Extract and audit the measurements.** Completed. The two surface summary markers and 30 backside positions per blade are available as CSVs with pixel coordinates. One overlapping marker is flagged. [Extraction record and data dictionary](data/README.md)
-3. **Evaluate startup and sensitivity.** Completed. [Window comparisons](results/window-comparison.csv) and [late-band sensitivity](results/late-band-sensitivity.csv) report how the conclusion changes with the analysis definition.
-4. **Prepare the formal paper and executed notebook.** Next milestone. Document the initial advantage, late excursion and sensitivity to the stabilization rule. State what additional measurements would be needed to translate cutting progress into a production pre-cut recipe.
+From the repository root, run the notebook in a Python 3 Jupyter kernel or rebuild the tables and figures with the Python standard library.
 
-## Reproduce
+```shell
+python analyze.py
+python plot_windows.py
+python plot_sequence.py
+```
 
-Run `python analyze.py` and `python plot_windows.py` from this directory with Python 3. The scripts rebuild the results from the included CSVs using the standard library. To repeat the digitization, download the linked PDF, install the optional packages in `requirements-digitization.txt`, then run `python digitize.py path/to/report.pdf`. The script verifies the source checksum before reading the chart.
+To repeat the digitization from the publisher's PDF, install the dependencies from `requirements-digitization.txt` and run `python digitize.py path/to/report.pdf`. The extraction script checks the PDF checksum before reading the embedded charts.
 
 ## License
 
-Original project software and documentation are available under the [MIT License](LICENSE). The source report and its figures belong to DISCO. The repository links to the report and supplies numerical readings with attribution.
+The [MIT License](LICENSE) covers the original software and documentation. DISCO retains the rights to its report and figures.
