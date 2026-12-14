@@ -17,6 +17,12 @@ Shading indicates the first and last six positions. At position 21 the conventio
 
 The conventional trace returned to 12 µm at position 26. All subsequent points stayed within ±2 µm of its late median only from position 27. A ±4 µm band moved that point to position 4. The source gives an ordered sequence without elapsed time or cumulative cut length. The data support a comparison of the blades during startup. Setting a production pre-cut duration would require physical coordinates and independent runs. [Window comparisons](results/window-comparison.csv) · [Band sensitivity](results/late-band-sensitivity.csv) · [Mean chipping by window](results/startup-comparison.svg)
 
+## Can a short in-limit streak miss a later excursion?
+
+An illustrative screen triggers after three consecutive plotted positions at or below a chosen chip size. At **10 µm**, the conventional blade first triggered at position 9. The 12 µm chip at position 26 still exceeded the limit. The treated blade triggered at position 3 and stayed within the limit at all 27 later positions. This rule uses only readings available at the trigger, while the late-median calculation above uses future readings.
+
+The [threshold screen](results/threshold-screen.csv) repeats the calculation at 8, 10 and 12 µm. Counting the obscured conventional marker at position 21 as either in or out of bounds leaves the observed excursion at position 26 intact. The limits and streak length are study scenarios. A blade qualification would need a product-specific chip allowance and repeated starts indexed by cut length.
+
 ## Source and measurements
 
 DISCO compared both blades on 150 mm diameter, 100 µm thick GaAs with a 0.3 × 0.3 mm nominal cut size at 10 mm/s. Figure 1 gives surface chipping. Its red markers read approximately 12.3 and 8.4 µm, consistent with the published average reduction of about 32%. Figure 2 gives backside chipping at 30 plotted positions per blade. The number of independent blades, wafers and dies represented by those markers is unknown. [Source PDF, page 2](https://www.disco.co.jp/eg/solution/technical_review/doc/TR25-02_GaAs%20Wafer%20Dicing%20Technologies_20260123.pdf#page=2) · [Data dictionary and calibration](data/README.md) · [Surface readings](data/surface-markers.csv) · [Backside readings](data/backside-trend.csv)

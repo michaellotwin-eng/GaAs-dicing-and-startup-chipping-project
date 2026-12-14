@@ -20,14 +20,37 @@ def save(name, rows):
         writer.writerows(rows)
 
 
+def threshold_screen(blade, group, limit, inferred_pass=None):
+    """Compare a three-point signal with every observation that follows it."""
+    passes = [float(r["chipping_um"]) <= limit if r["reading"] == "visible"
+              else inferred_pass for r in group]
+    signal = next((i for i in range(3, len(passes) + 1) if all(passes[i-3:i])), None)
+    violations = [i for i, passed in enumerate(passes, 1) if not passed]
+    last = max(violations, default=0)
+    later = [i for i in violations if signal is not None and i > signal]
+    assumption = {True: "pass", False: "fail", None: "none"}[inferred_pass]
+    return dict(blade=blade, limit_um=limit, inferred_position=assumption,
+                first_three_point_signal=signal or "",
+                followup_positions=len(passes)-signal if signal else "",
+                later_exceedances=len(later) if signal else "",
+                first_later_exceedance=later[0] if later else "",
+                final_in_limit_run_length=len(passes)-last)
+
+
 def summarize():
     source = read("backside-trend.csv")
-    windows, persistence = [], []
+    windows, persistence, screens = [], [], []
     for name in ("conventional", "treated"):
         group = sorted((r for r in source if r["blade"] == name), key=lambda r: int(r["position"]))
         if [int(r["position"]) for r in group] != list(range(1,31)):
             raise ValueError("Expected one reading per blade at each of 30 plotted positions")
         series = [float(r["chipping_um"]) for r in group]
+        if any(r["reading"] not in ("visible", "coincident_inferred") for r in group):
+            raise ValueError("Unknown reading quality")
+        uncertain = any(r["reading"] == "coincident_inferred" for r in group)
+        for limit in (8, 10, 12):
+            for inferred_pass in ([True, False] if uncertain else [None]):
+                screens.append(threshold_screen(name, group, limit, inferred_pass))
         for n in (3, 6, 9):
             early, late = series[:n], series[-n:]
             windows.append(dict(blade=name,positions_per_window=n,
@@ -43,6 +66,7 @@ def summarize():
                                     positions_remaining=31-first))
     save("window-comparison.csv",windows)
     save("late-band-sensitivity.csv",persistence)
+    save("threshold-screen.csv",screens)
     surface = {r["blade"]:float(r["marker_chipping_um"]) for r in read("surface-markers.csv")}
     reduction = 100*(1-surface["treated"]/surface["conventional"])
     print(f"Surface summary-marker reduction: {reduction:.1f}%")

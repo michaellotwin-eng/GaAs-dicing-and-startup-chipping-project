@@ -1,0 +1,10 @@
+blade,limit_um,inferred_position,first_three_point_signal,followup_positions,later_exceedances,first_later_exceedance,final_in_limit_run_length
+conventional,8,pass,9,21,11,10,1
+conventional,8,fail,9,21,12,10,1
+conventional,10,pass,9,21,1,26,4
+conventional,10,fail,9,21,2,21,4
+conventional,12,pass,6,24,0,,27
+conventional,12,fail,6,24,1,21,9
+treated,8,none,3,27,0,,30
+treated,10,none,3,27,0,,30
+treated,12,none,3,27,0,,30
