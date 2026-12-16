@@ -42,3 +42,5 @@ To repeat the digitization from the publisher's PDF, install the dependencies fr
 ## License
 
 The [MIT License](LICENSE) covers the original software and documentation. DISCO retains the rights to its report and figures.
+
+<!-- Summary of blade treatments and GaAs startup chipping. -->
