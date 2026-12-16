@@ -1,4 +1,4 @@
-# Blade treatment and startup chipping in GaAs wafer dicing
+# Backside Chipping in GaAs Dicing
 
 A surface-treated blade produced smaller backside chips than a conventional electroformed blade during dicing of a 100 µm GaAs wafer. The difference was largest at startup. Over the first six plotted positions, mean chipping was 13.0 µm for the conventional blade and 6.5 µm for the treated blade. Over the final six, the gap narrowed to 2.0 µm.
 
@@ -17,7 +17,7 @@ Shading indicates the first and last six positions. At position 21 the conventio
 
 The conventional trace returned to 12 µm at position 26. All subsequent points stayed within ±2 µm of its late median only from position 27. A ±4 µm band moved that point to position 4. The source gives an ordered sequence without elapsed time or cumulative cut length. The data support a comparison of the blades during startup. Setting a production pre-cut duration would require physical coordinates and independent runs. [Window comparisons](results/window-comparison.csv) · [Band sensitivity](results/late-band-sensitivity.csv) · [Mean chipping by window](results/startup-comparison.svg)
 
-## Can a short in-limit streak miss a later excursion?
+## Chipping excursions after three consecutive readings within limits
 
 An illustrative screen triggers after three consecutive plotted positions at or below a chosen chip size. At **10 µm**, the conventional blade first triggered at position 9. The 12 µm chip at position 26 still exceeded the limit. The treated blade triggered at position 3 and stayed within the limit at all 27 later positions. This rule uses only readings available at the trigger, while the late-median calculation above uses future readings.
 
